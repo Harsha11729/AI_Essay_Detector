@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trace — Essay Authorship Signals</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">trace<span>.</span></a>
+    <p>Essay authorship signals <em>·</em> evidence, not verdicts</p>
+    <button class="ghost" id="aboutBtn">Method &amp; limits</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">Admissions essay review</p><h1>Find the places<br>that deserve a <i>second read.</i></h1></div>
+      <p class="intro">Trace looks for measurable writing patterns associated with machine-assisted prose—then shows its work sentence by sentence. It does not determine authorship.</p>
+    </section>
+
+    <section class="workspace" id="workspace">
+      <div class="input-card">
+        <div class="card-head"><div><span class="step">01</span><h2>Paste an essay</h2></div><span id="wordCount">0 words</span></div>
+        <textarea id="essay" spellcheck="true" placeholder="Paste an admissions essay here…"></textarea>
+        <div class="input-footer"><button class="text-btn" id="sampleBtn">Load example</button><button class="analyze" id="analyzeBtn">Analyze essay <span>→</span></button></div>
+      </div>
+      <aside class="empty-result" id="emptyResult"><div class="radar">⌁</div><p>Run an analysis to see an evidence-led review of the essay’s passages.</p></aside>
+      <aside class="result-card hidden" id="resultCard">
+        <div class="result-title"><span class="step">02</span><h2>Signal profile</h2><span class="status" id="confidence">Moderate confidence</span></div>
+        <div class="gauge-row"><div class="gauge" id="gauge"><span id="scoreNum">—</span><small>signal index</small></div><div><p class="result-lede" id="summary">—</p><p class="muted">This is a pattern score, not a probability that a person used AI.</p></div></div>
+        <div class="metrics" id="metrics"></div>
+      </aside>
+    </section>
+
+    <section class="review hidden" id="review">
+      <div class="section-heading"><div><p class="eyebrow">Sentence review</p><h2>Evidence in context</h2></div><div class="legend"><span><b class="dot high"></b> stronger signal</span><span><b class="dot low"></b> lower signal</span></div></div>
+      <div class="review-grid"><div class="sentences" id="sentences"></div><aside class="evidence" id="evidence"><p class="eyebrow">Select a sentence</p><h3>Why was it flagged?</h3><p>Choose a highlighted sentence to inspect the measurements that contributed to its score.</p></aside></div>
+    </section>
+
+    <section class="method" id="method"><div><p class="eyebrow">Designed for contestability</p><h2>A signal is only useful if a reader can challenge it.</h2></div><div class="method-copy"><p>Each flag combines observable features, not a model’s opinion: repeated phrase structure, unusually even sentence rhythm, vocabulary concentration, and formulaic connective language.</p><a href="README.md" target="_blank">Read the methodology, dataset plan &amp; failure cases →</a></div></section>
+  </main>
+  <dialog id="about"><button class="close" id="closeAbout">×</button><p class="eyebrow">How Trace works</p><h2>It measures patterns. It cannot prove authorship.</h2><p>Trace tokenizes the supplied text locally in your browser and calculates an interpretable feature vector for each sentence and the essay overall. The index is a weighted anomaly score relative to the rest of this essay—not a claim that content is AI-written.</p><p>Use it to start a conversation or prioritize review. Do not use it as the sole basis for an admissions decision.</p></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
