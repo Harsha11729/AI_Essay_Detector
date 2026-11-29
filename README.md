@@ -1,5 +1,43 @@
-# AI_Essay_Detector
-# Trace: methodology, data plan, and limitations
+# 🧠 Trace — AI Essay Detector
+
+**Trace** is an in-browser tool that reviews an essay sentence by sentence and highlights passages that show writing patterns often associated with machine-assisted prose. It shows its evidence for every flag, so a reviewer can challenge it. It doesn't hand down a verdict.
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![No backend](https://img.shields.io/badge/Runs-100%25%20in%20browser-success?style=flat-square)
+
+## ✨ Features
+
+- Paste an essay and get an overall **signal index** plus a per-sentence breakdown
+- Click any highlighted sentence to see **which measurements flagged it**
+- Five interpretable signals: repeated phrasing, sentence-rhythm regularity, vocabulary concentration, connective language and punctuation regularity
+- **Privacy by design:** all analysis runs locally in the browser and no text is sent anywhere
+- Low-confidence warning for short essays, where the statistics are unreliable
+
+## ▶️ Run it
+
+No install needed:
+
+```bash
+git clone https://github.com/Harsha11729/AI_Essay_Detector.git
+```
+
+Then open `Project-2 Essay/index.html` in any browser, paste an essay (or click **Load example**) and press **Analyze essay**.
+
+## 📁 Structure
+
+```
+Project-2 Essay/
+├── index.html   # UI layout
+├── styles.css   # Styling
+├── app.js       # Tokenisation, feature extraction and scoring
+└── README.md
+```
+
+---
+
+# Methodology, data plan, and limitations
 
 ## What the application measures
 
@@ -34,3 +72,7 @@ Evaluate by passage-level precision/recall, calibration error, and false-positiv
 ## Appropriate use
 
 Use the signals to identify a passage for discussion, request revision history, or invite the writer to explain choices. Never use Trace as the sole basis for a disciplinary, admissions, or access decision. Short essays (fewer than seven sentences) receive a low-confidence indicator because within-document comparisons are unstable.
+
+---
+
+👤 **Harsha Kandepu**
